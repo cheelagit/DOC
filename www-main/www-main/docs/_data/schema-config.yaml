@@ -1,0 +1,315 @@
+name: str()
+shortcode: str()
+templatecode: str(required=False)  # legacy for <2020
+year: int()
+city: str()
+local_area: str()
+area: str()
+area_adj: str()
+tz: str()
+tz_header: str(required=False)
+email: str()
+color: str()
+rgb: str()
+rgb_contrast: str()
+# TODO: hex/hex_contrast are unused in templates, content, includes, and
+# extensions. Remove them once the Australia 2026 config (#2699) drops them,
+# so we don't fail validation on that branch.
+hex: str(required=False)
+hex_contrast: str(required=False)
+time_format: enum('24h', '12h')
+titocode: str(required=False)
+cobrand: include('cobrand-details', required=False)
+
+photos: include('photo-default')
+
+buttons: include('buttons', required=False)
+videos: include('videos-details', required=False)
+
+# Ticket prices; add them when tickets go on sale.
+tickets: include('ticket-details', required=False)
+
+sponsorship: include('sponsorship-details')
+
+sponsors: include('sponsors-details')
+
+date: include('date-details')
+
+about: include('about-details')
+
+cfp: include('cfp-details')
+grants: include('grants-details')
+shirts: include('shirts-details')
+unconf: include('unconf-details')
+# Writing Day until 2026; Community Day from 2027, in writethedocs/www as in the
+# event. A config uses one or the other, with the matching flag.
+writing_day: include('writing_day-details', required=False)
+community_day: include('writing_day-details', required=False)
+lightning_talks: include('lightning_talks-details', required=False)
+qa: include('qa-details', required=False)
+hike: include('hike-details', required=False)
+social_events: include('social_events-details', required=False)
+attendee_guide: include('attendee_guide-details', required=False)
+volunteer: include('volunteer-details')
+
+# TODO: the Australia 2026 config (#2699) doesn't yet set these, so they're
+# optional for now to avoid failing that branch. Once it's filled out, consider
+# making them required again: flagscheduleincomplete, flaghasfood,
+# flaghasvisiting, flaghasattendeeguide, flaghasteam.
+flaghassponsors: bool()
+flagcfp: bool()
+flagticketsonsale: bool()
+flagsoldout: bool()
+flagspeakersannounced: bool()
+flaghasschedule: bool()
+flagscheduleincomplete: bool(required=False)
+flaghaswritingday: bool(required=False)
+flaghascommunityday: bool(required=False)
+flagwelcomewagon: bool(required=False)
+flaglivestreaming: bool()
+flagvideos: bool()
+flagpostconf: bool(required=False)  # From 2027 on, set from date.ends when left out
+flagcancelled: bool(required=False)
+flagisvirtual: bool(required=False)
+
+flaghasshirts: bool()
+
+flaghastour: bool(required=False)
+flaghasunconf: bool()
+flaghassponsorexpo: bool()
+flaghaslightningtalks: bool()
+flagrunofshow: bool()
+flaghashike: bool()
+flaghasboat: bool()
+flaglanding: bool()
+flaghasbadgeflair: bool()
+flaghasfood: bool(required=False)
+flaghasvisiting: bool(required=False)
+flaghasattendeeguide: bool(required=False)
+flaghasteam: bool(required=False)
+
+---
+
+photo-default:
+  default: any(str, list)
+  index: any(str, list, required=False)
+  album: str(required=False)
+
+videos-details:
+  playlist: str(required=False)
+
+cobrand-details:
+  brand: str()
+  brand_html: str()
+  logo: str()
+
+buttons:
+  top: list(include('button-details'), required=False)
+  bottom: list(include('button-details'), required=False)
+
+button-details:
+  text: str()
+  link: str(required=False)
+  link_absolute: str(required=False)
+
+ticket-details:
+  community: include('price-type', required=False)
+  concierge: include('price-type', required=False)
+  corporate: include('price-type')
+  independent: include('price-type')
+  student: include('price-type')
+  virtual: include('price-type', required=False)
+  virtual_student: include('price-type', required=False)
+  virtual_independent: include('price-type', required=False)
+  virtual_corporate: include('price-type', required=False)
+  button: str(required=False)
+  # Tito waiting list URL, shown on the tickets page once tickets are sold out.
+  waiting_list: str(required=False)
+
+price-type:
+  price: str()
+  url: str(required=False)
+
+price2:
+  price: str(required=False)
+  half: str(required=False)
+  tickets: int(required=False)
+
+date-details:
+  main: str()
+  short: str()
+  tickets_live: str()
+  month: str()
+  ends: day(required=False)
+  # 2026 and earlier. Derived from the talk days when days is set.
+  conference: include('day-details', required=False)
+  # 2027 and newer: the date of the first of the days, e.g. 2027-05-01, and
+  # the days in order, one per calendar day. Dates and weekdays come from these.
+  starts: day(required=False)
+  days: list(include('conference-day'), required=False)
+  # 2026 and earlier: positional days. Which day holds talks differs per conference.
+  day_one: include('day-details', required=False)
+  day_two: include('day-details', required=False)
+  day_three: include('day-details', required=False)
+  day_four: include('day-details', required=False)
+  total_talk_days: int(min=0, required=False)
+
+conference-day:
+  # talks for a day of talks, or a name of its own: hike, community_day, ...
+  kind: str()
+  summary: str(required=False)
+  # Title and icon on the index page; default per kind.
+  event: str(required=False)
+  icon: str(required=False)
+  # Times shown on pages until the full schedule is published.
+  hours: str(required=False)
+  reception: str(required=False)
+  unconference: str(required=False)
+  social: str(required=False)
+  job_fair: str(required=False)
+
+day-details:
+  event: str(required=False)
+  date: str()
+  summary: str(required=False)
+  icon: str(required=False)
+  dotw: str(required=False)
+  writing_day_time: str(required=False)
+  community_day_time: str(required=False)
+  talk_time: str(required=False)
+  unconference_time: str(required=False)
+  reception_time: str(required=False)
+  job_fair_time: str(required=False)
+  social_time: str(required=False)
+
+sponsorship-details:
+  first_draft: include('price2', required=False)
+  second_draft: include('price2', required=False)
+  publisher: include('price2', required=False)
+  patron: include('price2', required=False)
+  keystone: include('price2', required=False)
+  job_fair: include('price2', required=False)
+  lanyard: include('price2', required=False)
+  writing_day: include('price2', required=False)
+  community_day: include('price2', required=False)
+  lightning_talks: include('price2', required=False)
+  opportunity_grants: include('price2', required=False)
+  extra_ticket: include('price2', required=False)
+  monitor_rental: include('price2', required=False)
+
+sponsors-details:
+  media: list(include('sponsor-detail'), required=False)
+  first_draft: list(include('sponsor-detail'), required=False)
+  second_draft: list(include('sponsor-detail'), required=False)
+  first: list(include('sponsor-detail'), required=False)
+  second: list(include('sponsor-detail'), required=False)
+  publisher: list(include('sponsor-detail'), required=False)
+  patron: list(include('sponsor-detail'), required=False)
+  keystone: list(include('sponsor-detail'), required=False)
+  job_fair: list(include('sponsor-detail'), required=False)
+  lanyard: list(include('sponsor-detail'), required=False)
+  writing_day: list(include('sponsor-detail'), required=False)
+  community_day: list(include('sponsor-detail'), required=False)
+  in_kind: list(include('sponsor-detail'), required=False)
+
+sponsor-detail:
+  name: str(required=True)
+  link: str(required=True)
+  brand: str(required=True)
+  text: str(required=False)
+  width: str(required=False)
+  min_width: str(required=False)
+
+about-details:
+  summary: str(required=False)
+  venue: str()
+  venue_address: str()
+  venue_map_url: str(required=False)
+  attendees: any(int(), str())
+  mainroom: str()
+  unconfroom: str(required=False)
+  job_fair_room: str(required=False)
+  photos: str(required=False)
+  projector_ratio: str(required=False)
+  social_venue: str(required=False)
+  audience: list(include('share'), required=False)
+  documentarians: num(min=0, max=100, required=False)
+  manager_level: num(min=0, max=100, required=False)
+  engineering: num(min=0, max=100, required=False)
+  first_time: num(min=0, max=100, required=False)
+  ticket_mix: list(include('share'), required=False)
+
+# A slice of an audience breakdown, shown as a bar on the prospectus.
+share:
+  label: str()
+  percent: num(min=0, max=100)
+
+cfp-details:
+  url: str(required=True)
+  opens: str(required=False)
+  ends: str(required=True)
+  notification: str(required=True)
+  schedule_announced: str(required=False)
+  confirm_by: str(required=False)
+  video_by: str(required=False)
+  slides_by: str(required=False)
+  info_by: str(required=False)
+  speaker_tickets_by: str(required=False)
+  gifts_by: str(required=False)
+  preview: str(required=False)
+
+grants-details:
+  url: str(required=True)
+  opens: str(required=False)
+  ends: str(required=True)
+  notification: str(required=True)
+  total: str(required=False)
+
+shirts-details:
+  url: str(required=True)
+  ends: str(required=True)
+
+unconf-details:
+  url: str(required=True)
+  virtual_url: str(required=False)
+  date: str(required=False)
+  sponsor: str(required=False)  # name of an entry in the sponsors block
+
+# Sponsors of the social events, each the name of an entry in the sponsors block.
+social_events-details:
+  reception_sponsor: str(required=False)
+  social_sponsor: str(required=False)
+
+# Sponsors named on the attendee guide, each the name of an entry in the sponsors block.
+attendee_guide-details:
+  lounge_sponsor: str(required=False)
+  headshots_sponsor: str(required=False)
+
+writing_day-details:
+  url: str(required=False)
+  git_signup_url: str(required=False)
+  date: str(required=True)
+  project_deadline: str(required=False)
+  sponsor: str(required=False)  # name of an entry in the sponsors block
+
+hike-details:
+  date: str(required=True)
+  register_url: str(required=False)
+
+lightning_talks-details:
+  signup_url: str(required=True)
+  sponsors: list(include('day-sponsor'), required=False)
+
+# A sponsor of one day of a conference event, such as Lightning Talks.
+day-sponsor:
+  day: str()
+  sponsor: str()  # name of an entry in the sponsors block
+
+qa-details:
+  event_id: str(required=True)
+
+volunteer-details:
+  form_url: str(required=False)
+  opens: str(required=False)
+  applications_close: str(required=False)
+  schedule_signup_close: str(required=False)

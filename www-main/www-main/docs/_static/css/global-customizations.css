@@ -1,0 +1,258 @@
+.good {
+    border: 2px dotted;
+    border-color: green;
+}
+
+.bad {
+    border: 2px dotted;
+    border-color: red;
+}
+
+/** Embedded Responsive youtube video **/
+.embed-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.embed-container iframe, .embed-container object,
+.embed-container embed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/** Utility color: #000;lasses **/
+
+.image {
+  background-position: 50% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #d7d7d7;
+}
+
+/** Speaker Section **/
+div.talk section {
+  display: flex;
+}
+
+@media (max-width: 420px) {
+  div.talk section {
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  div.talk h3.speaker-name {
+    margin-top: 0;
+  }
+}
+
+.strike {
+  text-decoration: line-through;
+}
+
+div.body {
+  min-width: inherit;
+}
+
+/** Community accent, used by the sponsorship figures and share bars.
+    Conference pages set their own colour per year from their config; these
+    pages are not tied to a conference, so they use the community navy, as
+    main-community.scss does. **/
+
+:root {
+    --wtd-accent-rgb: 19, 37, 48;
+    --wtd-accent: rgb(var(--wtd-accent-rgb));
+}
+
+/** Sponsorship CTA button, matching the other buttons on the community pages **/
+
+.cta-group {
+    margin: 1.5em 0;
+}
+
+div.body a.cta-button,
+div.body a.cta-button:link,
+div.body a.cta-button:visited {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #000;
+    border: 1px solid #000;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+div.body a.cta-button:hover {
+    background-color: #132530;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+/** A short note under a button-link, read as a caption to it rather than as
+    its own paragraph. button-link centers itself with a 2em margin, so the
+    note is centered too and pulled up toward it. **/
+
+div.body p.button-note {
+    margin-top: -1.25em;
+    text-align: center;
+    font-size: 14px;
+    color: #6b6b6b;
+}
+
+/** Sponsorship reach figures, shown at the top of the sponsorship pages **/
+
+div.body ul.key-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0;
+    margin: 1.5em 0 2em;
+    list-style: none;
+    text-align: center;
+}
+
+div.body ul.key-facts li {
+    flex: 1 1 110px;
+    padding: 16px 10px;
+    background-color: #fafaf8;
+    border-top: 3px solid var(--wtd-accent);
+    border-radius: 0 0 4px 4px;
+}
+
+div.body ul.key-facts strong {
+    display: block;
+    font-size: 1.9em;
+    line-height: 1;
+    color: #000;
+}
+
+div.body ul.key-facts span {
+    display: block;
+    font-size: 0.82em;
+    font-weight: bold;
+    color: #4a4a4a;
+    margin-top: 8px;
+}
+
+/** Audience breakdown, shared by the sponsorship pages via include/demographics.rst **/
+
+div.body .share-bar {
+    display: flex;
+    height: 28px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5em 0 0.75em;
+}
+
+div.body .share-bar .seg {
+    display: block;
+    height: 100%;
+}
+
+div.body ul.share-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    padding: 0;
+    margin: 0 0 1.5em;
+    list-style: none;
+    font-size: 0.9em;
+}
+
+div.body ul.share-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+div.body ul.share-legend i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+div.body .seg-1 { background-color: rgba(var(--wtd-accent-rgb), 1); }
+div.body .seg-2 { background-color: rgba(var(--wtd-accent-rgb), 0.75); }
+div.body .seg-3 { background-color: rgba(var(--wtd-accent-rgb), 0.55); }
+div.body .seg-4 { background-color: rgba(var(--wtd-accent-rgb), 0.4); }
+div.body .seg-5 { background-color: rgba(var(--wtd-accent-rgb), 0.25); }
+
+table.sponsorship-pricing {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.sponsorship-pricing td, table.sponsorship-pricing th {
+    border: none;
+    border-bottom: 1px solid #DDD;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+table.sponsorship-pricing thead th {
+    background-color: #F2F2F0;
+    border-bottom: 2px solid #4a4a4a;
+    color: #4a4a4a;
+}
+
+table.sponsorship-pricing tbody tr:nth-child(even) td {
+    background-color: #fafaf8;
+}
+
+table.sponsorship-pricing td:last-child {
+    white-space: nowrap;
+}
+
+/** Topic index: the twelve top-level topics, as a grid you can take in at
+    once. The full depth used to run to two screens of nested bullets. **/
+
+div.body .topic-nav {
+    border: none;
+    background: none;
+    margin: 1.5em 0 2em;
+    padding: 0;
+}
+
+div.body .topic-nav > p.topic-title {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+div.body .topic-nav > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+div.body .topic-nav > ul li {
+    list-style: none;
+    margin: 0;
+}
+
+div.body .topic-nav > ul li a {
+    display: block;
+    padding: 10px 14px;
+    border: 1px solid #E2E2DC;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+div.body .topic-nav > ul li a:hover {
+    border-color: #2ECC71;
+    background-color: #FAFCFA;
+    text-decoration: none;
+}

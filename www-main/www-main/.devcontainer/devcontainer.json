@@ -1,0 +1,23 @@
+{
+  "name": "Write the Docs",
+  "dockerComposeFile": ["docker-compose.yml", "docker-compose.local.yml"],
+  "service": "app",
+  "workspaceFolder": "/workspaces/www",
+  "initializeCommand": ".devcontainer/ensure-local-compose.sh",
+  "postCreateCommand": "pip3 install uv && uv sync && bundle install",
+  "forwardPorts": [8888],
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "${containerEnv:SSH_AUTH_SOCK}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "kevinrose.vsc-python-indent",
+        "trond-snekvik.simple-rst"
+      ]
+    }
+  }
+}

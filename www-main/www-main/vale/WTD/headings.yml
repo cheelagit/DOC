@@ -1,0 +1,30 @@
+extends: capitalization
+message: "'%s' should be in sentence case"
+level: error
+scope: heading
+match: $sentence
+exceptions:
+  - Apiary
+  - API
+  - API Blueprint
+  - ARID
+  - AsciiDoc
+  - Bootstrap
+  - DocOps
+  - Docs as Code
+  - Documatt
+  - FAQs
+  - Git
+  - Guzzle
+  - HTMLProofer
+  - PyData
+  - Read the Docs
+  - README
+  - SEO
+  - Sphinx
+  - UI
+  - UX
+  - Write the Docs
+  - WTD
+  - XML
+  - reStructuredText

@@ -1,0 +1,11 @@
+region: North America
+country: USA
+state: Texas
+city: Austin
+meetup: WriteTheDocs-ATX-Meetup
+organizers:
+  - name: Caley Burton
+    link: https://www.linkedin.com/in/caley-burton/
+  - name: Travis Long
+    link: https://www.linkedin.com/in/travis-long-b80969174
+  - name: Katherine Karpicke

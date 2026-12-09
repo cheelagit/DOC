@@ -1,0 +1,11 @@
+region: North America
+country: USA
+state: New York
+city: New York City
+website: https://www.meetup.com/writethedocsnyc
+meetup: writethedocsnyc
+organizers:
+  - name: Lois Patterson
+    link: https://www.linkedin.com/in/loispatterson
+  - name: Anandi Knuppel
+    link: https://www.linkedin.com/in/anandiknuppel

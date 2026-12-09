@@ -1,0 +1,10 @@
+<app-job-description *ngIf="!parseDescriptionService.showParsingResults"></app-job-description>
+
+<div *ngIf="parseDescriptionService.showParsingResults">
+  <app-results ></app-results>
+  <div class="line-break"></div>
+</div>
+
+<div *ngIf="coverLetterService.addedSnippets.length > 0">
+  <app-cover-letter></app-cover-letter>
+</div>
